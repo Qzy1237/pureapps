@@ -92,6 +92,12 @@
     <tr><td><code>versions[]</code></td><td>历史版本清单，旧版也能下</td></tr>
   </table>
 
+  <h2>怎么发布新版本</h2>
+  <p>把安装包放进 <code>E:\项目文件夹\发布包\</code>，然后运行：</p>
+  <pre>node 发布.mjs "E:\项目文件夹\发布包\PureShot-通用-v1.1.0.zip" "更新说明"</pre>
+  <p>脚本会自动完成三件事：上传安装包 → 更新 <code>update.json</code> → 更新商店页版本号。用户端软件下次启动就会看到新版本。</p>
+  <p class="muted">脚本在仓库根目录 <code>publish.mjs</code>，本地在 <code>E:\项目文件夹\官网源文件\发布脚本\发布.mjs</code>。</p>
+
   <h2>说明</h2>
   <p>文件是静态的，由 GitHub Pages 提供，没有接口配额限制。应用每次启动只请求一次即可，别频繁轮询。</p>
   <p class="muted">更新清单由官网的 store.html 数据生成，新增版本后重新生成 update.json 即可。</p>
