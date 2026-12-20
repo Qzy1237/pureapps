@@ -1,0 +1,461 @@
+{
+  "schema": 1,
+  "updated": "2026-12-20",
+  "site": "https://pureapps.us.ci/",
+  "notes": "Pure 应用集自动更新清单。软件可请求此文件比对版本后下载最新版本。",
+  "apps": {
+    "PUREDesk": {
+      "latest": {
+        "version": "1.0.0",
+        "date": "2026-11-25",
+        "size": "1.5 MB",
+        "url": "https://pureapps.us.ci/PUREDesk-通用-v1.0.0.zip",
+        "notes": "首个版本：桌面布局备份与恢复。"
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "notes": "首个版本：桌面布局备份与恢复。",
+          "url": "https://pureapps.us.ci/PUREDesk-通用-v1.0.0.zip"
+        }
+      ]
+    },
+    "PureBrowser": {
+      "latest": {
+        "version": "0.3.0",
+        "date": "2026-12-05",
+        "size": "231 KB",
+        "url": "https://pureapps.us.ci/PureBrowser-通用-v0.3.0.zip",
+        "notes": "多标签、会话恢复、下载管理（自研 WinHTTP）、Ollama 翻译。"
+      },
+      "versions": [
+        {
+          "version": "0.3.0",
+          "notes": "多标签、会话恢复、下载管理（自研 WinHTTP）、Ollama 翻译。",
+          "url": "https://pureapps.us.ci/PureBrowser-通用-v0.3.0.zip"
+        }
+      ]
+    },
+    "PureCalc": {
+      "latest": {
+        "version": "1.0.0",
+        "date": "2026-11-25",
+        "size": "1.5 MB",
+        "url": "https://pureapps.us.ci/PureCalc-通用-v1.0.0.zip",
+        "notes": "首个版本：液态玻璃计算器。"
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "notes": "首个版本：液态玻璃计算器。",
+          "url": "https://pureapps.us.ci/PureCalc-通用-v1.0.0.zip"
+        }
+      ]
+    },
+    "PureCarGame": {
+      "latest": {
+        "version": "1.0.0",
+        "date": "2026-11-25",
+        "size": "158 KB",
+        "url": "https://pureapps.us.ci/PureCarGame-通用-v1.0.0.zip",
+        "notes": "首个版本：3D 赛车、车库、经济与本地存档。"
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "notes": "首个版本：3D 赛车、车库、经济与本地存档。",
+          "url": "https://pureapps.us.ci/PureCarGame-通用-v1.0.0.zip"
+        }
+      ]
+    },
+    "PureClean": {
+      "latest": {
+        "version": "1.0.0",
+        "date": "2026-11-25",
+        "size": "1.6 MB",
+        "url": "https://pureapps.us.ci/PureClean-通用-v1.0.0.zip",
+        "notes": "首个版本：安全清理系统垃圾。"
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "notes": "首个版本：安全清理系统垃圾。",
+          "url": "https://pureapps.us.ci/PureClean-通用-v1.0.0.zip"
+        }
+      ]
+    },
+    "PureConverter": {
+      "latest": {
+        "version": "1.0.0",
+        "date": "2026-11-25",
+        "size": "38.5 MB",
+        "url": "https://github.com/Qzy1237/pureapps/releases/download/v1.0.0/PureConverter-.-v1.0.0.zip",
+        "notes": "首个版本：全功能极简格式转换器。"
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "notes": "首个版本：全功能极简格式转换器。",
+          "url": "https://github.com/Qzy1237/pureapps/releases/download/v1.0.0/PureConverter-.-v1.0.0.zip"
+        }
+      ]
+    },
+    "PureDocs": {
+      "latest": {
+        "version": "1.0.0",
+        "date": "2026-11-25",
+        "size": "1.5 MB",
+        "url": "https://pureapps.us.ci/PureDocs-通用-v1.0.0.zip",
+        "notes": "首个版本：文件解除占用与粉碎。"
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "notes": "首个版本：文件解除占用与粉碎。",
+          "url": "https://pureapps.us.ci/PureDocs-通用-v1.0.0.zip"
+        }
+      ]
+    },
+    "PureGrab": {
+      "latest": {
+        "version": "1.0.0",
+        "date": "2026-11-25",
+        "size": "1.1 MB",
+        "url": "https://pureapps.us.ci/PureGrab-通用-v1.0.0.zip",
+        "notes": "首个版本。"
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "notes": "首个版本。",
+          "url": "https://pureapps.us.ci/PureGrab-通用-v1.0.0.zip"
+        }
+      ]
+    },
+    "PureGuard": {
+      "latest": {
+        "version": "1.0.0",
+        "date": "2026-11-25",
+        "size": "1.6 MB",
+        "url": "https://pureapps.us.ci/PureGuard-通用-v1.0.0.zip",
+        "notes": "首个版本：系统安全策略管理。"
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "notes": "首个版本：系统安全策略管理。",
+          "url": "https://pureapps.us.ci/PureGuard-通用-v1.0.0.zip"
+        }
+      ]
+    },
+    "PureHUD": {
+      "latest": {
+        "version": "1.2.1",
+        "date": "2026-12-03",
+        "size": "36 KB",
+        "url": "https://pureapps.us.ci/PureHUD-通用-v1.2.1.zip",
+        "notes": "渐变按键、托盘常驻、开机自启开关。"
+      },
+      "versions": [
+        {
+          "version": "1.2.1",
+          "notes": "渐变按键、托盘常驻、开机自启开关。",
+          "url": "https://pureapps.us.ci/PureHUD-通用-v1.2.1.zip"
+        }
+      ]
+    },
+    "PureKiller": {
+      "latest": {
+        "version": "1.0.0",
+        "date": "2026-11-25",
+        "size": "1.6 MB",
+        "url": "https://pureapps.us.ci/PureKiller-通用-v1.0.0.zip",
+        "notes": "首个版本。"
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "notes": "首个版本。",
+          "url": "https://pureapps.us.ci/PureKiller-通用-v1.0.0.zip"
+        }
+      ]
+    },
+    "PureLlamaAI": {
+      "latest": {
+        "version": "1.0.0",
+        "date": "2026-11-25",
+        "size": "4.9 MB",
+        "url": "https://pureapps.us.ci/PureLlamaAI-通用-v1.0.0.zip",
+        "notes": "首个版本：本地大模型底座与索引中心。"
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "notes": "首个版本：本地大模型底座与索引中心。",
+          "url": "https://pureapps.us.ci/PureLlamaAI-通用-v1.0.0.zip"
+        }
+      ]
+    },
+    "PureMem": {
+      "latest": {
+        "version": "1.0.0",
+        "date": "2026-11-25",
+        "size": "716 KB",
+        "url": "https://pureapps.us.ci/PureMem-通用-v1.0.0.zip",
+        "notes": "首个版本。"
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "notes": "首个版本。",
+          "url": "https://pureapps.us.ci/PureMem-通用-v1.0.0.zip"
+        }
+      ]
+    },
+    "PureMenu": {
+      "latest": {
+        "version": "1.0.0",
+        "date": "2026-11-25",
+        "size": "1.5 MB",
+        "url": "https://pureapps.us.ci/PureMenu-通用-v1.0.0.zip",
+        "notes": "首个版本：可视化右键菜单管理。"
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "notes": "首个版本：可视化右键菜单管理。",
+          "url": "https://pureapps.us.ci/PureMenu-通用-v1.0.0.zip"
+        }
+      ]
+    },
+    "PureMinecraft": {
+      "latest": {
+        "version": "2.9.10",
+        "date": "2026-12-19",
+        "size": "34.9 MB",
+        "url": "https://github.com/Qzy1237/pureapps/releases/download/pm-2.9.10/PureMinecraft-.-v2.9.10.zip",
+        "notes": "Java 兼容性改造：启动时自动选与 MC 版本匹配的 Java。"
+      },
+      "versions": [
+        {
+          "version": "2.9.10",
+          "notes": "Java 兼容性改造：启动时自动选与 MC 版本匹配的 Java。",
+          "url": "https://github.com/Qzy1237/pureapps/releases/download/pm-2.9.10/PureMinecraft-.-v2.9.10.zip"
+        },
+        {
+          "version": "2.9.7",
+          "notes": "多版本、皮肤、Java 管理、模组。",
+          "url": "https://pureapps.us.ci/PureMinecraft-通用-v2.9.7.zip"
+        }
+      ]
+    },
+    "PureRemote": {
+      "latest": {
+        "version": "1.0.0",
+        "date": "2026-11-26",
+        "size": "296 KB",
+        "url": "https://pureapps.us.ci/PureRemote-通用-v1.0.0.zip",
+        "notes": "首个版本：局域网远控。"
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "notes": "首个版本：局域网远控。",
+          "url": "https://pureapps.us.ci/PureRemote-通用-v1.0.0.zip"
+        }
+      ]
+    },
+    "PureScout": {
+      "latest": {
+        "version": "1.0.0",
+        "date": "2026-11-25",
+        "size": "1.5 MB",
+        "url": "https://pureapps.us.ci/PureScout-通用-v1.0.0.zip",
+        "notes": "首个版本。"
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "notes": "首个版本。",
+          "url": "https://pureapps.us.ci/PureScout-通用-v1.0.0.zip"
+        }
+      ]
+    },
+    "PureSeek": {
+      "latest": {
+        "version": "1.0.0",
+        "date": "2026-11-25",
+        "size": "665 KB",
+        "url": "https://pureapps.us.ci/PureSeek-通用-v1.0.0.zip",
+        "notes": "首个版本。"
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "notes": "首个版本。",
+          "url": "https://pureapps.us.ci/PureSeek-通用-v1.0.0.zip"
+        }
+      ]
+    },
+    "PureShelf": {
+      "latest": {
+        "version": "1.0.0",
+        "date": "2026-11-25",
+        "size": "969 KB",
+        "url": "https://pureapps.us.ci/PureShelf-通用-v1.0.0.zip",
+        "notes": "首个版本：全盘文件搜索与管理。"
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "notes": "首个版本：全盘文件搜索与管理。",
+          "url": "https://pureapps.us.ci/PureShelf-通用-v1.0.0.zip"
+        }
+      ]
+    },
+    "PureShot": {
+      "latest": {
+        "version": "1.0.0",
+        "date": "2026-11-28",
+        "size": "278 KB",
+        "url": "https://pureapps.us.ci/PureShot-通用-v1.0.0.zip",
+        "notes": "首个版本：Alt+Z 截图、无焦点预览、倒计时保存。"
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "notes": "首个版本：Alt+Z 截图、无焦点预览、倒计时保存。",
+          "url": "https://pureapps.us.ci/PureShot-通用-v1.0.0.zip"
+        }
+      ]
+    },
+    "PureSpeed": {
+      "latest": {
+        "version": "1.0.0",
+        "date": "2026-11-25",
+        "size": "549 KB",
+        "url": "https://pureapps.us.ci/PureSpeed-通用-v1.0.0.zip",
+        "notes": "首个版本。"
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "notes": "首个版本。",
+          "url": "https://pureapps.us.ci/PureSpeed-通用-v1.0.0.zip"
+        }
+      ]
+    },
+    "PureStat": {
+      "latest": {
+        "version": "1.0.0",
+        "date": "2026-11-25",
+        "size": "166 KB",
+        "url": "https://pureapps.us.ci/PureStat-通用-v1.0.0.zip",
+        "notes": "首个版本：硬件性能悬浮窗。"
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "notes": "首个版本：硬件性能悬浮窗。",
+          "url": "https://pureapps.us.ci/PureStat-通用-v1.0.0.zip"
+        }
+      ]
+    },
+    "PureStress": {
+      "latest": {
+        "version": "1.0.0",
+        "date": "2026-11-25",
+        "size": "1.5 MB",
+        "url": "https://pureapps.us.ci/PureStress-通用-v1.0.0.zip",
+        "notes": "首个版本：带死手倒计时的压力测试。"
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "notes": "首个版本：带死手倒计时的压力测试。",
+          "url": "https://pureapps.us.ci/PureStress-通用-v1.0.0.zip"
+        }
+      ]
+    },
+    "PureSweep": {
+      "latest": {
+        "version": "1.0.0",
+        "date": "2026-12-02",
+        "size": "293 KB",
+        "url": "https://pureapps.us.ci/PureSweep-通用-v1.0.0.zip",
+        "notes": "首个版本。"
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "notes": "首个版本。",
+          "url": "https://pureapps.us.ci/PureSweep-通用-v1.0.0.zip"
+        }
+      ]
+    },
+    "PureUSB": {
+      "latest": {
+        "version": "1.0.0",
+        "date": "2026-11-25",
+        "size": "534 KB",
+        "url": "https://pureapps.us.ci/PureUSB-通用-v1.0.0.zip",
+        "notes": "首个版本。"
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "notes": "首个版本。",
+          "url": "https://pureapps.us.ci/PureUSB-通用-v1.0.0.zip"
+        }
+      ]
+    },
+    "PureVM": {
+      "latest": {
+        "version": "1.0.0",
+        "date": "2026-11-25",
+        "size": "673 KB",
+        "url": "https://pureapps.us.ci/PureVM-通用-v1.0.0.zip",
+        "notes": "首个版本：虚拟机管理。"
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "notes": "首个版本：虚拟机管理。",
+          "url": "https://pureapps.us.ci/PureVM-通用-v1.0.0.zip"
+        }
+      ]
+    },
+    "PureWatch": {
+      "latest": {
+        "version": "1.0.0",
+        "date": "2026-11-25",
+        "size": "815 KB",
+        "url": "https://pureapps.us.ci/PureWatch-通用-v1.0.0.zip",
+        "notes": "首个版本。"
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "notes": "首个版本。",
+          "url": "https://pureapps.us.ci/PureWatch-通用-v1.0.0.zip"
+        }
+      ]
+    },
+    "PureWindowsSettings": {
+      "latest": {
+        "version": "1.0.0",
+        "date": "2026-11-25",
+        "size": "885 KB",
+        "url": "https://pureapps.us.ci/PureWindowsSettings-通用-v1.0.0.zip",
+        "notes": "首个版本。"
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "notes": "首个版本。",
+          "url": "https://pureapps.us.ci/PureWindowsSettings-通用-v1.0.0.zip"
+        }
+      ]
+    }
+  }
+}
