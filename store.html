@@ -179,6 +179,12 @@
 
   .empty{grid-column:1/-1;text-align:center;color:var(--txt-3);font-size:14px;padding:50px 0;display:none}
 
+  /* 卡片进场：错开淡入上滑（emil：30-80ms 步长、只做一次、不挡交互） */
+  @keyframes cardIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+  .card.enter{animation:cardIn .34s var(--ease) both;animation-delay:var(--d,0ms)}
+  /* 切换分类/搜索时列表整体轻淡入 */
+  .grid.swap .card{animation:cardIn .24s var(--ease) both;animation-delay:var(--d,0ms)}
+
   footer{margin-top:70px;border-top:1px solid var(--line);padding:28px 0 56px}
   .foot-in{max-width:var(--max);margin:0 auto;padding:0 24px;display:flex;
     justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--txt-3);font-size:13px}
@@ -195,14 +201,23 @@
     backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
     display:flex;justify-content:center;
     padding:32px 16px;overflow-y:auto;
+    opacity:0;transition:opacity .22s var(--ease);
   }
+  .detail.open .detail-overlay{opacity:1}
+  .detail.closing .detail-overlay{opacity:0;transition:opacity .16s var(--ease)}
   .detail-sheet{
     position:relative;width:100%;max-width:880px;height:fit-content;
     background:#0d1322;border:1px solid var(--line);border-radius:22px;
     overflow:hidden;box-shadow:0 40px 120px rgba(0,0,0,.6);
-    animation:sheetIn .22s var(--ease);
+    /* 用 transition（可打断）：从 scale(.95)+透明进场，不是 scale(0) */
+    opacity:0;transform:translateY(14px) scale(.96);
+    transition:opacity .28s var(--ease),transform .28s var(--ease);
   }
-  @keyframes sheetIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+  .detail.open .detail-sheet{opacity:1;transform:none}
+  .detail.closing .detail-sheet{
+    opacity:0;transform:translateY(10px) scale(.97);
+    transition:opacity .18s var(--ease),transform .18s var(--ease);
+  }
   .detail-close{
     position:sticky;top:0;z-index:5;float:right;margin:14px 14px 0 0;
     width:32px;height:32px;border-radius:50%;border:1px solid var(--line);
@@ -470,21 +485,40 @@ function renderList(){
     const okKw = !kw || a.name.toLowerCase().includes(kw) || a.desc.toLowerCase().includes(kw) || a.tag.toLowerCase().includes(kw);
     return okCat && okKw;
   });
+  // 列表整体轻淡入：只在换分类时做（搜索输入时用节流，避免每敲一个字都重播）
+  const now = Date.now();
+  const catChanged = activeCat !== renderList._lastCat;
+  renderList._lastCat = activeCat;
+  if (catChanged || now - (renderList._lastSwap || 0) > 120) {
+    renderList._lastSwap = now;
+    grid.classList.remove('swap');
+    void grid.offsetWidth;
+    grid.classList.add('swap');
+  }
   grid.querySelectorAll('.card').forEach(n => n.remove());
   empty.style.display = list.length ? 'none' : 'block';
   const frag = document.createDocumentFragment();
-  for (const a of list){
+  list.forEach((a, i) => {
     const el = document.createElement('button');
     el.className = 'card';
     el.type = 'button';
+    // 错开延迟：步长 40ms，封顶 240ms（不拖沓）
+    el.style.setProperty('--d', Math.min(i * 40, 240) + 'ms');
     el.innerHTML = `
       <div class="card-head">${iconHTML(a)}<div class="ctitle"><div class="name">${esc(a.name)}</div><div class="tag">${esc(a.tag)}</div></div></div>
       <div class="desc">${esc(a.desc)}</div>
       <div class="card-foot"><span class="ver">${esc(a.ver)}</span><span class="go">查看详情 →</span></div>`;
     el.addEventListener('click', () => openDetail(a));
     frag.appendChild(el);
-  }
+  });
   grid.appendChild(frag);
+  // 首屏进场也走错开（一次），之后切换筛选/搜索就只轻淡入
+  if (!grid.dataset.entered) {
+    grid.dataset.entered = '1';
+    requestAnimationFrame(() => {
+      grid.querySelectorAll('.card').forEach(c => c.classList.add('enter'));
+    });
+  }
 }
 
 function renderCats(){
@@ -566,16 +600,23 @@ function openDetail(a){
     <div class="detail-foot"><a href="https://github.com/Qzy1237/pureapps" target="_blank" rel="noopener">在 GitHub 查看仓库</a></div>
   `;
 
+  detail.classList.remove('closing');
   detail.classList.add('open');
   document.body.classList.add('detail-open');
   document.getElementById('detailClose').addEventListener('click', closeDetail);
   detail.querySelector('.detail-close').focus();
 }
 
+let closeTimer = null;
 function closeDetail(){
-  detail.classList.remove('open');
-  document.body.classList.remove('detail-open');
-  if (lastFocused && lastFocused.focus) lastFocused.focus();
+  if (!detail.classList.contains('open')) return;
+  detail.classList.add('closing');
+  clearTimeout(closeTimer);
+  closeTimer = setTimeout(() => {
+    detail.classList.remove('open', 'closing');
+    document.body.classList.remove('detail-open');
+    if (lastFocused && lastFocused.focus) lastFocused.focus();
+  }, 170);
 }
 
 detailOverlay.addEventListener('click', e => { if (e.target === detailOverlay) closeDetail(); });
