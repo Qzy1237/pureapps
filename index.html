@@ -7,592 +7,259 @@
 <meta name="description" content="Pure 应用集 —— 极简工具 · 冷蓝极简 UI。">
 <style>
   :root{
-    --bg:#0a0e1a;
-    --bg2:#0f1526;
-    --card:rgba(255,255,255,.035);
-    --card-hi:rgba(255,255,255,.075);
-    --line:rgba(255,255,255,.08);
-    --line-hi:rgba(255,255,255,.18);
-    --txt:#e9eefb;
-    --txt-2:#94a3c4;
-    --txt-3:#5f6d8c;
-    --blue:#3567D6;
-    --blue-hi:#6E9BFF;
-    --blue-soft:rgba(110,155,255,.14);
-    --radius:18px;
+    --bg:#000;
+    --bg-2:#0a0a0c;
+    --card:#16161a;
+    --card-2:#1d1d22;
+    --line:rgba(255,255,255,.1);
+    --line-2:rgba(255,255,255,.18);
+    --txt:#f5f5f7;
+    --txt-2:#a1a1a6;
+    --txt-3:#6e6e73;
+    --blue:#2997ff;
+    --blue-2:#0071e3;
+    --rad:22px;
     --ease:cubic-bezier(.22,1,.36,1);
-    --max:1160px;
+    --max:1200px;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-
-  @media (prefers-reduced-motion: reduce){
-    *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
-  }
   body{
     margin:0;background:var(--bg);color:var(--txt);
-    font-family:"Noto Sans SC",-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei UI",sans-serif;
-    line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Noto Sans SC","Segoe UI","Microsoft YaHei UI",sans-serif;
+    line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden;
   }
   a{color:inherit;text-decoration:none}
   img{display:block}
 
-  /* 背景 */
-  .aura{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
-  .aura::before,.aura::after{content:"";position:absolute;border-radius:50%;filter:blur(110px);opacity:.5}
-  .aura::before{width:760px;height:760px;left:-220px;top:-320px;
-    background:radial-gradient(circle at 50% 50%, rgba(53,103,214,.34), transparent 68%)}
-  .aura::after{width:680px;height:680px;right:-200px;top:120px;
-    background:radial-gradient(circle at 50% 50%, rgba(110,155,255,.20), transparent 70%)}
-  .grid-bg{position:fixed;inset:0;z-index:-1;pointer-events:none;
-    background-image:linear-gradient(rgba(255,255,255,.022) 1px, transparent 1px),
-                     linear-gradient(90deg, rgba(255,255,255,.022) 1px, transparent 1px);
-    background-size:56px 56px;
-    -webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 0%, #000 35%, transparent 78%);
-    mask-image:radial-gradient(ellipse 80% 60% at 50% 0%, #000 35%, transparent 78%);
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
   }
 
-  /* 顶栏 */
-  .topbar{
-    position:sticky;top:0;z-index:50;
-    background:rgba(10,14,26,.75);
-    backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
-    border-bottom:1px solid var(--line);
+  /* 顶栏：像 Apple 一样矮、半透明 */
+  .nav{
+    position:sticky;top:0;z-index:100;
+    background:rgba(0,0,0,.72);
+    backdrop-filter:saturate(180%) blur(20px);
+    -webkit-backdrop-filter:saturate(180%) blur(20px);
+    border-bottom:1px solid rgba(255,255,255,.06);
   }
-  .topbar-in{
-    max-width:var(--max);margin:0 auto;padding:0 24px;height:60px;
+  .nav-in{
+    max-width:var(--max);margin:0 auto;padding:0 22px;height:48px;
     display:flex;align-items:center;justify-content:space-between;
   }
-  .brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;letter-spacing:.2px}
-  .brand .dot{
-    width:26px;height:26px;border-radius:9px;
-    background:linear-gradient(135deg,var(--blue),var(--blue-hi));
-    display:grid;place-items:center;color:#fff;font-size:13px;font-weight:700;
-    box-shadow:0 0 20px rgba(110,155,255,.35);
-  }
-  .brand small{color:var(--txt-3);font-weight:400;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
-  .topnav{display:flex;align-items:center;gap:6px}
-  .topnav a{font-size:13px;color:var(--txt-2);padding:7px 12px;border-radius:9px;transition:.16s var(--ease)}
-  .topnav a:hover{color:var(--txt);background:var(--card)}
-  .topnav .gh{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);
-    margin-left:6px;color:var(--txt)}
-  .topnav .gh:hover{border-color:var(--line-hi);background:var(--card-hi)}
+  .nav .logo{font-size:15px;font-weight:600;letter-spacing:-.01em}
+  .nav .logo span{color:var(--blue)}
+  .nav-links{display:flex;align-items:center;gap:26px}
+  .nav-links a{font-size:12px;color:rgba(255,255,255,.8);transition:color .2s}
+  .nav-links a:hover{color:#fff}
 
-  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
 
-  /* 首屏 */
-  .hero{padding:64px 0 30px;text-align:center}
-  .hero .badge{
-    display:inline-flex;align-items:center;gap:7px;
-    font-size:12px;color:var(--blue-hi);letter-spacing:.04em;
-    background:var(--blue-soft);border:1px solid rgba(110,155,255,.24);
-    padding:5px 13px;border-radius:999px;margin-bottom:22px;
+  /* 首屏：Apple 式大字 + 一张大图 */
+  .hero{
+    position:relative;
+    padding:96px 22px 84px;
+    text-align:center;
+    overflow:hidden;
   }
-  .hero .badge i{width:6px;height:6px;border-radius:50%;background:var(--blue-hi);
-    box-shadow:0 0 10px var(--blue-hi)}
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(60% 50% at 50% -8%, rgba(41,151,255,.22), transparent 70%),
+      radial-gradient(45% 40% at 85% 20%, rgba(110,155,255,.12), transparent 70%);
+    pointer-events:none;
+  }
+  .hero > *{position:relative}
+  .hero .eyebrow{
+    font-size:15px;color:var(--blue);font-weight:600;letter-spacing:.02em;
+    margin-bottom:14px;
+  }
   .hero h1{
-    margin:0 0 14px;font-size:clamp(36px,6vw,64px);line-height:1.05;
-    letter-spacing:-.045em;font-weight:600;
-  }
-  .hero h1 em{
-    font-style:normal;
-    background:linear-gradient(100deg,var(--blue) 0%, var(--blue-hi) 55%, #b7ccff 100%);
+    margin:0 0 18px;
+    font-size:clamp(44px,8vw,92px);
+    line-height:1.02;letter-spacing:-.045em;font-weight:700;
+    background:linear-gradient(180deg,#fff 30%,#9bb8ff 100%);
     -webkit-background-clip:text;background-clip:text;color:transparent;
   }
-  .hero p{color:var(--txt-2);font-size:15px;margin:0 auto;max-width:520px}
-  .hero-cta{display:flex;gap:12px;justify-content:center;margin-top:26px;flex-wrap:wrap}
+  .hero .sub{
+    font-size:clamp(17px,2.2vw,24px);color:var(--txt-2);
+    max-width:640px;margin:0 auto 34px;letter-spacing:-.01em;
+  }
+  .hero-cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
   .btn{
     display:inline-flex;align-items:center;gap:8px;
-    padding:11px 20px;border-radius:12px;font-size:14px;font-weight:500;
-    transition:.16s var(--ease);cursor:pointer;border:none;font-family:inherit;
+    border-radius:980px;padding:12px 26px;font-size:15px;font-weight:500;
+    transition:transform .15s var(--ease),background .2s,filter .2s;
   }
-  .btn:active{transform:scale(.98)}
-  .btn-primary{background:var(--blue);color:#fff;box-shadow:0 8px 30px -8px rgba(53,103,214,.7)}
-  .btn-primary:hover{background:#3f74e2}
-  .btn-ghost{border:1px solid var(--line);color:var(--txt-2);background:transparent}
-  .btn-ghost:hover{border-color:var(--line-hi);color:var(--txt);background:var(--card)}
+  .btn:active{transform:scale(.97)}
+  .btn-primary{background:var(--blue-2);color:#fff}
+  .btn-primary:hover{background:#1a7fe0}
+  .btn-ghost{color:var(--blue);border:1px solid rgba(41,151,255,.4)}
+  .btn-ghost:hover{background:rgba(41,151,255,.1)}
 
-  /* 工具栏 */
-  .toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:30px 0 18px}
-  .seg{display:flex;flex-wrap:wrap;gap:6px}
-  .seg button{
-    font:inherit;font-size:13px;color:var(--txt-2);cursor:pointer;
-    background:transparent;border:1px solid var(--line);
-    padding:7px 13px;border-radius:999px;transition:.16s var(--ease);
+  /* 产品特写区：错落的大卡片，像 Apple 的"iPhone"区块 */
+  .feature{padding:30px 0 90px}
+  .feature-head{text-align:center;margin-bottom:44px}
+  .feature-head h2{
+    margin:0 0 10px;font-size:clamp(30px,4vw,48px);letter-spacing:-.04em;font-weight:700;
   }
-  .seg button:hover{color:var(--txt);border-color:var(--line-hi)}
-  .seg button.on{background:var(--blue-soft);border-color:rgba(110,155,255,.5);color:var(--blue-hi)}
-  .seg button:active{transform:scale(.97)}
-  .search{margin-left:auto;flex:1;min-width:180px;max-width:280px}
-  .search-box{
-    position:relative;width:100%;
-  }
-  .search-box input{
-    width:100%;font:inherit;font-size:13px;color:var(--txt);
-    background:var(--card);border:1px solid var(--line);border-radius:10px;
-    padding:9px 34px 9px 34px;outline:none;transition:.16s var(--ease);
-  }
-  .search-box input::placeholder{color:var(--txt-3)}
-  .search-box input:focus{border-color:rgba(110,155,255,.5);background:var(--card-hi)}
-  .search-box svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);opacity:.5}
-  .search-box .clear{
-    position:absolute;right:7px;top:50%;transform:translateY(-50%);
-    width:20px;height:20px;border-radius:50%;border:none;background:rgba(255,255,255,.1);
-    color:var(--txt-2);cursor:pointer;font-size:12px;line-height:1;display:none;
-    align-items:center;justify-content:center;padding:0;
-  }
-  .search-box .clear.show{display:flex}
+  .feature-head p{margin:0;color:var(--txt-2);font-size:17px}
 
-  /* 应用列表 */
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:14px}
-  .card{
-    position:relative;display:flex;flex-direction:column;
-    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-    padding:18px;overflow:hidden;cursor:pointer;
-    transition:transform .18s var(--ease), border-color .18s var(--ease), background .18s var(--ease);
-    text-align:left;font:inherit;color:inherit;width:100%;
+  .showcase{display:grid;gap:18px}
+  .big{
+    position:relative;border-radius:var(--rad);overflow:hidden;
+    background:linear-gradient(160deg,#1a1a1e 0%,#0d0d10 100%);
+    border:1px solid var(--line);
+    padding:48px 44px 0;
+    min-height:430px;
+    display:flex;flex-direction:column;
+    text-align:center;
   }
-  @media (hover: hover) and (pointer: fine){
-    .card:hover{transform:translateY(-3px);border-color:var(--line-hi);background:var(--card-hi)}
+  .big .tagline{font-size:13px;color:var(--blue);font-weight:600;letter-spacing:.04em;margin-bottom:10px}
+  .big h3{margin:0 0 8px;font-size:clamp(30px,4.4vw,54px);letter-spacing:-.04em;font-weight:700}
+  .big p{margin:0 auto 26px;color:var(--txt-2);font-size:16px;max-width:520px}
+  .big .actions{display:flex;gap:12px;justify-content:center;margin-bottom:34px}
+  .big .actions a{font-size:15px;color:var(--blue)}
+  .big .actions a:hover{text-decoration:underline}
+  .big .visual{
+    flex:1;display:grid;place-items:center;padding-bottom:0;
   }
-  .card:active{transform:translateY(-3px) scale(.995);transition-duration:.06s}
-  .card-head{display:flex;align-items:center;gap:12px;margin-bottom:10px}
-  .icon{
-    width:42px;height:42px;border-radius:11px;flex:none;
-    display:grid;place-items:center;overflow:hidden;
-    background:linear-gradient(150deg, rgba(53,103,214,.28), rgba(110,155,255,.06));
-    border:1px solid rgba(110,155,255,.2);
-  }
-  .icon img{width:100%;height:100%;object-fit:contain;padding:3px}
-  .icon .glyph{font-size:16px;font-weight:600;color:var(--blue-hi)}
-  .ctitle{min-width:0}
-  .name{font-size:15px;font-weight:600;margin:0;letter-spacing:-.01em;
-    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .tag{font-size:11px;color:var(--txt-2);margin-top:2px}
-  .desc{font-size:12.5px;color:var(--txt-2);margin:0 0 14px;
-    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.6em}
-  .card-foot{display:flex;align-items:center;justify-content:space-between;
-    border-top:1px solid var(--line);padding-top:11px;font-size:12.5px;color:var(--txt-2)}
-  .card-foot .ver{color:var(--blue-hi)}
-  .card-foot .go{display:inline-flex;align-items:center;gap:4px;color:var(--txt-3)}
-  .card:hover .go{color:var(--blue-hi)}
-
-  .empty{grid-column:1/-1;text-align:center;color:var(--txt-3);font-size:14px;padding:50px 0;display:none}
-
-  footer{margin-top:70px;border-top:1px solid var(--line);padding:28px 0 56px}
-  .foot-in{max-width:var(--max);margin:0 auto;padding:0 24px;display:flex;
-    justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--txt-3);font-size:13px}
-  .foot-in a{color:var(--txt-2)}
-  .foot-in a:hover{color:var(--blue-hi)}
-
-  /* ============ 详情页 ============ */
-  .detail{display:none}
-  .detail.open{display:block}
-  body.detail-open{overflow:hidden}
-  .detail-overlay{
-    position:fixed;inset:0;z-index:100;
-    background:rgba(5,8,16,.7);
-    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
-    display:flex;justify-content:center;
-    padding:32px 16px;overflow-y:auto;
-  }
-  .detail-sheet{
-    position:relative;width:100%;max-width:880px;height:fit-content;
-    background:#0d1322;border:1px solid var(--line);border-radius:22px;
-    overflow:hidden;box-shadow:0 40px 120px rgba(0,0,0,.6);
-    animation:sheetIn .22s var(--ease);
-  }
-  @keyframes sheetIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
-  .detail-close{
-    position:sticky;top:0;z-index:5;float:right;margin:14px 14px 0 0;
-    width:32px;height:32px;border-radius:50%;border:1px solid var(--line);
-    background:rgba(10,14,26,.8);color:var(--txt-2);font-size:16px;cursor:pointer;
-    display:grid;place-items:center;transition:.15s var(--ease);
-  }
-  .detail-close:hover{color:var(--txt);border-color:var(--line-hi)}
-  .detail-close:active{transform:scale(.94)}
-
-  .detail-hero{display:flex;gap:18px;align-items:flex-start;padding:34px 30px 22px}
-  .detail-hero .icon{width:88px;height:88px;border-radius:22px;border:1px solid rgba(110,155,255,.24)}
-  .detail-hero .icon .glyph{font-size:34px}
-  .detail-hero .icon img{width:100%;height:100%;object-fit:contain;padding:6px}
-  .detail-hero h2{margin:0 0 4px;font-size:26px;letter-spacing:-.02em;line-height:1.15}
-  .detail-hero .sub{font-size:13px;color:var(--txt-2)}
-  .detail-hero .meta{display:flex;gap:18px;margin-top:12px;flex-wrap:wrap}
-  .detail-hero .meta div{font-size:12px;color:var(--txt-3)}
-  .detail-hero .meta b{display:block;font-size:14px;color:var(--txt);font-weight:600}
-  .detail-actions{padding:0 30px 6px}
-  .detail-actions .btn-primary{padding:12px 26px;border-radius:12px}
-
-  .detail-desc{padding:22px 30px 6px;font-size:14px;color:var(--txt-2);line-height:1.75;
-    border-top:1px solid var(--line);margin-top:20px}
-
-  .detail-section{padding:24px 30px 0}
-  .detail-section h3{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
-    color:var(--txt-3);margin:0 0 14px}
-
-  .shots{display:flex;gap:14px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}
-  .shots::-webkit-scrollbar{height:6px}
-  .shots::-webkit-scrollbar-thumb{background:rgba(255,255,255,.12);border-radius:999px}
-  .shot{
-    flex:none;width:min(360px,80vw);border-radius:12px;overflow:hidden;
-    border:1px solid var(--line);background:var(--bg2);scroll-snap-align:start;
-  }
-  .shot img{width:100%;height:auto}
-  .shot-empty{
-    width:100%;padding:44px 16px;text-align:center;color:var(--txt-3);font-size:13px;
-    border:1px dashed var(--line);border-radius:12px;
+  .big .visual img{
+    width:min(100%,720px);border-radius:14px 14px 0 0;
+    box-shadow:0 30px 80px rgba(0,0,0,.6);
   }
 
-  .versions{display:flex;flex-direction:column;gap:12px}
-  .ver-row{
-    display:flex;gap:14px;align-items:flex-start;
-    border:1px solid var(--line);border-radius:12px;padding:14px 16px;
-    background:var(--card);
+  .duo{display:grid;gap:18px}
+  @media (min-width:820px){
+    .duo{grid-template-columns:1fr 1fr}
   }
-  .ver-row .v{font-size:13px;font-weight:600;color:var(--blue-hi);min-width:52px}
-  .ver-row .vbody{flex:1;min-width:0}
-  .ver-row .vdate{font-size:11px;color:var(--txt-3);margin-bottom:6px}
-  .ver-row .vnotes{font-size:13px;color:var(--txt-2);white-space:pre-wrap}
-  .ver-row .vdl{font-size:12.5px;color:var(--blue-hi);flex:none}
-  .ver-row .vdl:hover{text-decoration:underline}
+  .mini{
+    border-radius:var(--rad);border:1px solid var(--line);
+    background:linear-gradient(160deg,#1a1a1e 0%,#0d0d10 100%);
+    padding:40px 32px 36px;text-align:center;overflow:hidden;
+  }
+  .mini .tagline{font-size:13px;color:var(--blue);font-weight:600;letter-spacing:.04em;margin-bottom:8px}
+  .mini h3{margin:0 0 8px;font-size:clamp(24px,3vw,36px);letter-spacing:-.03em;font-weight:700}
+  .mini p{margin:0 auto 20px;color:var(--txt-2);font-size:14.5px;max-width:340px}
+  .mini .actions a{font-size:14px;color:var(--blue)}
+  .mini .actions a:hover{text-decoration:underline}
 
-  /* 信息表（参考 App Store 的「信息」区） */
-  .info-list{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden}
-  .info-row{display:flex;align-items:center;justify-content:space-between;gap:16px;
-    padding:12px 16px;font-size:13px;border-top:1px solid var(--line)}
-  .info-row:first-child{border-top:none}
-  .info-row .k{color:var(--txt-3);flex:none}
-  .info-row .v{color:var(--txt);text-align:right;min-width:0;overflow-wrap:anywhere}
+  /* 全部应用入口条 */
+  .all-apps{
+    padding:0 0 100px;
+  }
+  .all-apps-card{
+    position:relative;border-radius:var(--rad);overflow:hidden;
+    border:1px solid var(--line);
+    background:
+      radial-gradient(80% 120% at 15% 0%, rgba(41,151,255,.18), transparent 60%),
+      linear-gradient(160deg,#1a1a1e 0%,#0b0b0e 100%);
+    padding:56px 40px;
+    text-align:center;
+  }
+  .all-apps-card h2{margin:0 0 10px;font-size:clamp(28px,3.6vw,44px);letter-spacing:-.04em;font-weight:700}
+  .all-apps-card p{margin:0 auto 28px;color:var(--txt-2);font-size:16px;max-width:520px}
+  .all-apps-card .count{color:var(--txt-3);font-size:13px;margin-top:16px}
 
-  .detail-foot{padding:28px 30px 34px;text-align:center}
-  .detail-foot a{font-size:13px;color:var(--txt-3)}
-  .detail-foot a:hover{color:var(--blue-hi)}
+  /* 页脚 */
+  footer{border-top:1px solid var(--line);padding:30px 0 48px;background:var(--bg-2)}
+  .foot{max-width:var(--max);margin:0 auto;padding:0 22px;color:var(--txt-3);font-size:12px;
+    display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
+  .foot a{color:var(--txt-2)}
+  .foot a:hover{color:#fff}
 
   @media (max-width:640px){
-    .topnav a:not(.gh){display:none}
-    .hero{padding:44px 0 20px}
-    .toolbar{margin-top:22px}
-    .search{margin-left:0;max-width:none;flex-basis:100%}
-    .detail-overlay{padding:0}
-    .detail-sheet{border-radius:0;min-height:100vh;max-width:none;border:none}
-    .detail-hero{padding:26px 20px 18px;gap:14px}
-    .detail-hero .icon{width:68px;height:68px;border-radius:17px}
-    .detail-hero .icon .glyph{font-size:26px}
-    .detail-hero h2{font-size:21px}
-    .detail-actions,.detail-desc,.detail-section,.detail-foot{padding-left:20px;padding-right:20px}
-    .shot{width:84vw}
+    .nav-links{gap:16px}
+    .nav-links a{font-size:11px}
+    .hero{padding:64px 20px 56px}
+    .big{padding:36px 22px 0;min-height:auto}
+    .mini{padding:30px 22px 28px}
+    .all-apps-card{padding:40px 22px}
   }
 </style>
 </head>
 <body>
-<div class="aura"></div>
-<div class="grid-bg"></div>
 
-<header class="topbar">
-  <div class="topbar-in">
-    <a class="brand" href="#top">
-      <span class="dot">P</span>
-      <span>Pure 应用集<br><small>极简工具</small></span>
-    </a>
-    <nav class="topnav">
-      <a href="#apps">全部应用</a>
-      <a class="gh" href="https://github.com/Qzy1237/pureapps" target="_blank" rel="noopener">
-        GitHub
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
-      </a>
+<header class="nav">
+  <div class="nav-in">
+    <a class="logo" href="#top">Pure<span> 应用集</span></a>
+    <nav class="nav-links">
+      <a href="store.html">全部应用</a>
+      <a href="store.html#apps">下载</a>
+      <a href="https://github.com/Qzy1237/pureapps" target="_blank" rel="noopener">GitHub</a>
     </nav>
   </div>
 </header>
 
 <main id="top">
-  <section class="wrap hero">
-    <div class="badge"><i></i>28 个自制应用 · 全部可下载</div>
-    <h1>Pure <em>应用集</em></h1>
-    <p>极简工具 · 冷蓝极简 UI</p>
+
+  <section class="hero">
+    <div class="eyebrow">Pure 应用集</div>
+    <h1>极简工具<br>冷蓝极简 UI</h1>
+    <p class="sub">28 个自制应用。没有广告，没有插件，纯本地运行。</p>
     <div class="hero-cta">
-      <a class="btn btn-primary" href="#apps">浏览全部应用</a>
-      <a class="btn btn-ghost" href="https://github.com/Qzy1237/pureapps" target="_blank" rel="noopener">查看源码仓库</a>
+      <a class="btn btn-primary" href="store.html">浏览全部应用</a>
+      <a class="btn btn-ghost" href="store.html">立即下载</a>
     </div>
   </section>
 
-  <section class="wrap" id="apps">
-    <div class="toolbar">
-      <div class="seg" id="cats"></div>
-      <div class="search">
-        <div class="search-box">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
-          <input id="q" type="search" placeholder="搜索应用…" aria-label="搜索应用" autocomplete="off">
-          <button class="clear" id="clear" aria-label="清空搜索">✕</button>
+  <section class="feature">
+    <div class="feature-head">
+      <h2>为你打造的每一件工具</h2>
+      <p>从启动器到性能悬浮窗，全部冷蓝极简。</p>
+    </div>
+
+    <div class="showcase">
+      <div class="big">
+        <div class="tagline">游戏启动器</div>
+        <h3>PureMinecraft</h3>
+        <p>极简全功能 Minecraft 启动器：多版本、皮肤、Java 管理、模组。</p>
+        <div class="actions">
+          <a href="store.html#apps">了解详情</a>
+          <a href="store.html">下载 v2.9.10</a>
+        </div>
+        <div class="visual">
+          <img src="./assets/shots/PureMinecraft/01-主页.png" alt="PureMinecraft 界面" loading="lazy">
         </div>
       </div>
     </div>
 
-    <div class="grid" id="grid">
-      <div class="empty" id="empty">没有匹配的应用。</div>
+    <div class="duo" style="margin-top:18px">
+      <div class="mini">
+        <div class="tagline">浏览器</div>
+        <h3>PureBrowser</h3>
+        <p>极简 AI 翻译浏览器：没有广告，没有插件，外文段落原位翻中文。</p>
+        <div class="actions"><a href="store.html">了解更多</a></div>
+      </div>
+      <div class="mini">
+        <div class="tagline">网盘 · 下载</div>
+        <h3>PureShelf</h3>
+        <p>全盘文件搜索与管理，带标签页分类，列出自己做的 Pure 应用。</p>
+        <div class="actions"><a href="store.html">了解更多</a></div>
+      </div>
     </div>
   </section>
+
+  <section class="all-apps">
+    <div class="all-apps-card">
+      <h2>全部 28 个应用</h2>
+      <p>分类筛选、搜索、查看详情与截图，一切都在商店页。</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="store.html">进入应用商店</a>
+      </div>
+      <div class="count">极简工具 · 冷蓝极简 UI · 纯本地运行</div>
+    </div>
+  </section>
+
 </main>
 
 <footer>
-  <div class="foot-in">
-    <span>© 2026 Pure 应用集 · 纯本地工具</span>
-    <span><a href="https://github.com/Qzy1237/pureapps" target="_blank" rel="noopener">GitHub 仓库</a> · 冷蓝极简 UI</span>
+  <div class="foot">
+    <span>© 2026 Pure 应用集</span>
+    <span><a href="store.html">全部应用</a> · <a href="https://github.com/Qzy1237/pureapps" target="_blank" rel="noopener">GitHub 仓库</a></span>
   </div>
 </footer>
 
-<!-- 详情弹层 -->
-<div class="detail" id="detail">
-  <div class="detail-overlay" id="detailOverlay">
-    <div class="detail-sheet" id="detailSheet"></div>
-  </div>
-</div>
-
-<script>
-/* ============ 数据 ============ */
-const APPS = [
-  {name:"PUREDesk", tag:"系统工具", desc:"桌面布局备份与恢复。", ver:"v1.0.0", href:"./PUREDesk-通用-v1.0.0.zip",
-   icon:"./assets/icons/PUREDesk.ico", size:"1.5 MB", date:"2026-11-25", shots:[],
-   notes:{ "v1.0.0":"首个版本：桌面布局备份与恢复。" }},
-  {name:"PureBrowser", tag:"浏览器", desc:"极简 AI 翻译浏览器：没有广告，没有插件，浏览网页，外文段落原位翻中文。", ver:"v0.3.0", href:"./PureBrowser-通用-v0.3.0.zip",
-   icon:"./assets/icons/PureBrowser.ico", size:"231 KB", date:"2026-12-05", shots:[],
-   notes:{ "v0.3.0":"多标签、会话恢复、下载管理（自研 WinHTTP）、Ollama 翻译。" }},
-  {name:"PureCalc", tag:"工具", desc:"液态玻璃计算器。", ver:"v1.0.0", href:"./PureCalc-通用-v1.0.0.zip",
-   icon:"./assets/icons/PureCalc.ico", size:"1.5 MB", date:"2026-11-25", shots:[],
-   notes:{ "v1.0.0":"首个版本：液态玻璃计算器。" }},
-  {name:"PureCarGame", tag:"游戏", desc:"Godot 4.x 3D 赛车：赛博风、车库、经济、本地存档。", ver:"v1.0.0", href:"./PureCarGame-通用-v1.0.0.zip",
-   icon:"./assets/icons/PureCarGame.ico", size:"158 KB", date:"2026-11-25", shots:[],
-   notes:{ "v1.0.0":"首个版本：3D 赛车、车库、经济与本地存档。" }},
-  {name:"PureClean", tag:"系统工具", desc:"安全的系统垃圾清理工具，Rust + Tauri。", ver:"v1.0.0", href:"./PureClean-通用-v1.0.0.zip",
-   icon:"./assets/icons/PureClean.ico", size:"1.6 MB", date:"2026-11-25", shots:[],
-   notes:{ "v1.0.0":"首个版本：安全清理系统垃圾。" }},
-  {name:"PureConverter", tag:"工具", desc:"全功能极简格式转换器。", ver:"v1.0.0",
-   href:"https://github.com/Qzy1237/pureapps/releases/download/v1.0.0/PureConverter-.-v1.0.0.zip",
-   icon:"./assets/icons/PureConverter.ico", size:"38.5 MB", date:"2026-11-25", shots:[],
-   notes:{ "v1.0.0":"首个版本：全功能极简格式转换器。" }},
-  {name:"PureDocs", tag:"系统工具", desc:"文件解除占用与粉碎。", ver:"v1.0.0", href:"./PureDocs-通用-v1.0.0.zip",
-   icon:"./assets/icons/PureDocs.ico", size:"1.5 MB", date:"2026-11-25", shots:[],
-   notes:{ "v1.0.0":"首个版本：文件解除占用与粉碎。" }},
-  {name:"PureGrab", tag:"工具", desc:"下载与抓取工具。", ver:"v1.0.0", href:"./PureGrab-通用-v1.0.0.zip",
-   icon:"./assets/icons/PureGrab.ico", size:"1.1 MB", date:"2026-11-25", shots:[],
-   notes:{ "v1.0.0":"首个版本。" }},
-  {name:"PureGuard", tag:"系统工具", desc:"极简系统安全策略管家。", ver:"v1.0.0", href:"./PureGuard-通用-v1.0.0.zip",
-   icon:"./assets/icons/PureGuard.ico", size:"1.6 MB", date:"2026-11-25", shots:[],
-   notes:{ "v1.0.0":"首个版本：系统安全策略管理。" }},
-  {name:"PureHUD", tag:"工具", desc:"按键可视化悬浮窗。", ver:"v1.2.1", href:"./PureHUD-通用-v1.2.1.zip",
-   icon:"./assets/icons/PureHUD.ico", size:"36 KB", date:"2026-12-03", shots:[],
-   notes:{ "v1.2.1":"渐变按键、托盘常驻、开机自启开关。","v1.0.0":"首个版本。" }},
-  {name:"PureKiller", tag:"工具", desc:"进程管理工具。", ver:"v1.0.0", href:"./PureKiller-通用-v1.0.0.zip",
-   icon:"./assets/icons/PureKiller.ico", size:"1.6 MB", date:"2026-11-25", shots:[],
-   notes:{ "v1.0.0":"首个版本。" }},
-  {name:"PureLlamaAI", tag:"AI", desc:"本地大模型底座与索引中心。", ver:"v1.0.0", href:"./PureLlamaAI-通用-v1.0.0.zip",
-   icon:"./assets/icons/PureLlamaAI.ico", size:"4.9 MB", date:"2026-11-25", shots:[],
-   notes:{ "v1.0.0":"首个版本：本地大模型底座与索引中心。" }},
-  {name:"PureMem", tag:"工具", desc:"内存管理工具。", ver:"v1.0.0", href:"./PureMem-通用-v1.0.0.zip",
-   icon:"./assets/icons/PureMem.ico", size:"716 KB", date:"2026-11-25", shots:[],
-   notes:{ "v1.0.0":"首个版本。" }},
-  {name:"PureMenu", tag:"系统工具", desc:"可视化右键菜单管理器。", ver:"v1.0.0", href:"./PureMenu-通用-v1.0.0.zip",
-   icon:"./assets/icons/PureMenu.ico", size:"1.5 MB", date:"2026-11-25", shots:[],
-   notes:{ "v1.0.0":"首个版本：可视化右键菜单管理。" }},
-  {name:"PureMinecraft", tag:"游戏启动器", desc:"极简全功能 Minecraft 启动器：多版本、皮肤、Java 管理、模组。", ver:"v2.9.10", href:"https://github.com/Qzy1237/pureapps/releases/download/pm-2.9.10/PureMinecraft-.-v2.9.10.zip",
-   icon:"./assets/icons/PureMinecraft.ico", size:"34.9 MB", date:"2026-12-19",
-   shots:["./assets/shots/PureMinecraft/01-主页.png","./assets/shots/PureMinecraft/02-游戏列表.png","./assets/shots/PureMinecraft/03-社区动态.png","./assets/shots/PureMinecraft/04-下载中心.png","./assets/shots/PureMinecraft/00-深色主题预览.png","./assets/shots/PureMinecraft/00-浅色主题预览.png"],
-   notes:{ "v2.9.10":"Java 兼容性改造：启动时自动选与 MC 版本匹配的 Java。", "v2.9.7":"多版本、皮肤、Java 管理、模组。" }},
-  {name:"PureRemote", tag:"工具", desc:"局域网远控。", ver:"v1.0.0", href:"./PureRemote-通用-v1.0.0.zip",
-   icon:"./assets/icons/PureRemote.ico", size:"296 KB", date:"2026-11-26", shots:[],
-   notes:{ "v1.0.0":"首个版本：局域网远控。" }},
-  {name:"PureScout", tag:"视频", desc:"B 站赛博星探。", ver:"v1.0.0", href:"./PureScout-通用-v1.0.0.zip",
-   icon:"./assets/icons/PureScout.ico", size:"1.5 MB", date:"2026-11-25", shots:[],
-   notes:{ "v1.0.0":"首个版本。" }},
-  {name:"PureSeek", tag:"工具", desc:"搜索工具。", ver:"v1.0.0", href:"./PureSeek-通用-v1.0.0.zip",
-   icon:"./assets/icons/PureSeek.ico", size:"665 KB", date:"2026-11-25", shots:[],
-   notes:{ "v1.0.0":"首个版本。" }},
-  {name:"PureShelf", tag:"网盘 · 下载", desc:"全盘文件搜索与管理，带标签页分类，列出自己做的 Pure 应用。", ver:"v1.0.0", href:"./PureShelf-通用-v1.0.0.zip",
-   icon:"./assets/icons/PureShelf.ico", size:"969 KB", date:"2026-11-25",
-   shots:["./assets/shots/PureShelf/ui_final2.png","./assets/shots/PureShelf/ui_v13.png","./assets/shots/PureShelf/ui_detail.png","./assets/shots/PureShelf/ui_head.png"],
-   notes:{ "v1.0.0":"首个版本：全盘文件搜索与管理。" }},
-  {name:"PureShot", tag:"工具", desc:"截图工具。", ver:"v1.0.0", href:"./PureShot-通用-v1.0.0.zip",
-   icon:"./assets/icons/PureShot.ico", size:"278 KB", date:"2026-11-28", shots:[],
-   notes:{ "v1.0.0":"首个版本：Alt+Z 截图、无焦点预览、倒计时保存。" }},
-  {name:"PureSpeed", tag:"工具", desc:"速度工具。", ver:"v1.0.0", href:"./PureSpeed-通用-v1.0.0.zip",
-   icon:"./assets/icons/PureSpeed.ico", size:"549 KB", date:"2026-11-25", shots:["./assets/shots/PureSpeed/ui_main.png"],
-   notes:{ "v1.0.0":"首个版本。" }},
-  {name:"PureStat", tag:"性能", desc:"极简硬件性能悬浮窗。", ver:"v1.0.0", href:"./PureStat-通用-v1.0.0.zip",
-   icon:"./assets/icons/PureStat.ico", size:"166 KB", date:"2026-11-25", shots:[],
-   notes:{ "v1.0.0":"首个版本：硬件性能悬浮窗。" }},
-  {name:"PureStress", tag:"性能", desc:"带死手倒计时的压力测试。", ver:"v1.0.0", href:"./PureStress-通用-v1.0.0.zip",
-   icon:"./assets/icons/PureStress.ico", size:"1.5 MB", date:"2026-11-25", shots:[],
-   notes:{ "v1.0.0":"首个版本：带死手倒计时的压力测试。" }},
-  {name:"PureSweep", tag:"工具", desc:"清理工具。", ver:"v1.0.0", href:"./PureSweep-通用-v1.0.0.zip",
-   icon:"./assets/icons/PureSweep.ico", size:"293 KB", date:"2026-12-02", shots:[],
-   notes:{ "v1.0.0":"首个版本。" }},
-  {name:"PureUSB", tag:"工具", desc:"USB 工具。", ver:"v1.0.0", href:"./PureUSB-通用-v1.0.0.zip",
-   icon:"./assets/icons/PureUSB.ico", size:"534 KB", date:"2026-11-25", shots:[],
-   notes:{ "v1.0.0":"首个版本。" }},
-  {name:"PureVM", tag:"工具", desc:"虚拟机管理工具。", ver:"v1.0.0", href:"./PureVM-通用-v1.0.0.zip",
-   icon:"./assets/icons/PureVM.ico", size:"673 KB", date:"2026-11-25", shots:[],
-   notes:{ "v1.0.0":"首个版本：虚拟机管理。" }},
-  {name:"PureWatch", tag:"工具", desc:"监控工具。", ver:"v1.0.0", href:"./PureWatch-通用-v1.0.0.zip",
-   icon:"./assets/icons/PureWatch.ico", size:"815 KB", date:"2026-11-25", shots:[],
-   notes:{ "v1.0.0":"首个版本。" }},
-  {name:"PureWindowsSettings", tag:"工具", desc:"Windows 设置工具。", ver:"v1.0.0", href:"./PureWindowsSettings-通用-v1.0.0.zip",
-   icon:"./assets/icons/PureWindowsSettings.ico", size:"885 KB", date:"2026-11-25", shots:[],
-   notes:{ "v1.0.0":"首个版本。" }}
-];
-
-/* ============ 列表 ============ */
-const grid = document.getElementById('grid');
-const empty = document.getElementById('empty');
-const catsEl = document.getElementById('cats');
-const qEl = document.getElementById('q');
-const clearBtn = document.getElementById('clear');
-let activeCat = '全部';
-
-const cats = ['全部', ...Array.from(new Set(APPS.map(a => a.tag)))];
-
-function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
-
-function iconHTML(a){
-  return `<span class="icon">${a.icon
-    ? `<img src="${a.icon}" alt="" onerror="this.style.display='none';this.parentNode.innerHTML='<span class=\\'glyph\\'>${esc(glyph(a.name))}</span>'">`
-    : `<span class="glyph">${esc(glyph(a.name))}</span>`}</span>`;
-}
-function glyph(name){
-  const m = name.replace(/^Pure/i,'');
-  return (m || name).trim()[0] || 'P';
-}
-
-function renderList(){
-  const kw = qEl.value.trim().toLowerCase();
-  const list = APPS.filter(a => {
-    const okCat = activeCat === '全部' || a.tag === activeCat;
-    const okKw = !kw || a.name.toLowerCase().includes(kw) || a.desc.toLowerCase().includes(kw) || a.tag.toLowerCase().includes(kw);
-    return okCat && okKw;
-  });
-  grid.querySelectorAll('.card').forEach(n => n.remove());
-  empty.style.display = list.length ? 'none' : 'block';
-  const frag = document.createDocumentFragment();
-  for (const a of list){
-    const el = document.createElement('button');
-    el.className = 'card';
-    el.type = 'button';
-    el.innerHTML = `
-      <div class="card-head">${iconHTML(a)}<div class="ctitle"><div class="name">${esc(a.name)}</div><div class="tag">${esc(a.tag)}</div></div></div>
-      <div class="desc">${esc(a.desc)}</div>
-      <div class="card-foot"><span class="ver">${esc(a.ver)}</span><span class="go">查看详情 →</span></div>`;
-    el.addEventListener('click', () => openDetail(a));
-    frag.appendChild(el);
-  }
-  grid.appendChild(frag);
-}
-
-function renderCats(){
-  catsEl.innerHTML = '';
-  for (const c of cats){
-    const b = document.createElement('button');
-    b.textContent = c;
-    if (c === activeCat) b.classList.add('on');
-    b.addEventListener('click', () => { activeCat = c; renderCats(); renderList(); });
-    catsEl.appendChild(b);
-  }
-}
-
-qEl.addEventListener('input', () => {
-  clearBtn.classList.toggle('show', qEl.value.length > 0);
-  renderList();
-});
-clearBtn.addEventListener('click', () => { qEl.value = ''; clearBtn.classList.remove('show'); renderList(); qEl.focus(); });
-
-/* ============ 详情 ============ */
-const detail = document.getElementById('detail');
-const detailSheet = document.getElementById('detailSheet');
-const detailOverlay = document.getElementById('detailOverlay');
-let lastFocused = null;
-
-function openDetail(a){
-  lastFocused = document.activeElement;
-  const shots = a.shots && a.shots.length
-    ? `<div class="shots">${a.shots.map(s => `<div class="shot"><img src="${s}" alt="${esc(a.name)} 截图" loading="lazy"></div>`).join('')}</div>`
-    : `<div class="shot-empty">暂无截图 · 以后补</div>`;
-
-  const versions = Object.entries(a.notes || {}).map(([v, n]) => `
-    <div class="ver-row">
-      <div class="v">${esc(v)}</div>
-      <div class="vbody">
-        <div class="vdate">${v === a.ver ? esc(a.date) : ''}</div>
-        <div class="vnotes">${esc(n)}</div>
-      </div>
-      ${v === a.ver ? `<a class="vdl" href="${a.href}" download>下载</a>` : ''}
-    </div>`).join('');
-
-  detailSheet.innerHTML = `
-    <button class="detail-close" id="detailClose" aria-label="关闭">✕</button>
-    <div class="detail-hero">
-      ${iconHTML(a)}
-      <div>
-        <h2>${esc(a.name)}</h2>
-        <div class="sub">${esc(a.tag)}</div>
-        <div class="meta">
-          <div>版本<b>${esc(a.ver)}</b></div>
-          <div>大小<b>${esc(a.size)}</b></div>
-          <div>更新<b>${esc(a.date)}</b></div>
-        </div>
-      </div>
-    </div>
-    <div class="detail-actions">
-      <a class="btn btn-primary" href="${a.href}" download>下载 ${esc(a.ver)}</a>
-    </div>
-    <div class="detail-desc">${esc(a.desc)}</div>
-    <div class="detail-section">
-      <h3>信息</h3>
-      <div class="info-list">
-        <div class="info-row"><span class="k">类别</span><span class="v">${esc(a.tag)}</span></div>
-        <div class="info-row"><span class="k">大小</span><span class="v">${esc(a.size)}</span></div>
-        <div class="info-row"><span class="k">版本</span><span class="v">${esc(a.ver)}</span></div>
-        <div class="info-row"><span class="k">更新日期</span><span class="v">${esc(a.date)}</span></div>
-        <div class="info-row"><span class="k">平台</span><span class="v">Windows 10 / 11</span></div>
-        <div class="info-row"><span class="k">开发者</span><span class="v">Pure 应用集</span></div>
-      </div>
-    </div>
-    <div class="detail-section">
-      <h3>截图</h3>
-      ${shots}
-    </div>
-    <div class="detail-section">
-      <h3>版本与更新内容</h3>
-      <div class="versions">${versions}</div>
-    </div>
-    <div class="detail-foot"><a href="https://github.com/Qzy1237/pureapps" target="_blank" rel="noopener">在 GitHub 查看仓库</a></div>
-  `;
-
-  detail.classList.add('open');
-  document.body.classList.add('detail-open');
-  document.getElementById('detailClose').addEventListener('click', closeDetail);
-  detail.querySelector('.detail-close').focus();
-}
-
-function closeDetail(){
-  detail.classList.remove('open');
-  document.body.classList.remove('detail-open');
-  if (lastFocused && lastFocused.focus) lastFocused.focus();
-}
-
-detailOverlay.addEventListener('click', e => { if (e.target === detailOverlay) closeDetail(); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDetail(); });
-
-/* 卡片光晕跟随鼠标只在悬停设备上 */
-if (window.matchMedia('(hover: hover)').matches){
-  grid.addEventListener('mousemove', e => {
-    const card = e.target.closest('.card');
-    if (!card) return;
-    const r = card.getBoundingClientRect();
-    card.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100) + '%');
-    card.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100) + '%');
-  });
-}
-
-renderCats();
-renderList();
-</script>
 </body>
 </html>
