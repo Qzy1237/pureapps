@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>更新分发 · Pure 应用集</title>
+<style>
+  :root{
+    --bg:#000; --bg2:#0a0a0c; --txt:#f5f5f7; --txt2:#a1a1a6; --txt3:#6e6e73;
+    --blue:#2997ff; --line:rgba(255,255,255,.1); --line2:rgba(255,255,255,.18);
+    --ease:cubic-bezier(.22,1,.36,1);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Noto Sans SC","Segoe UI","Microsoft YaHei UI",sans-serif;
+    line-height:1.7;-webkit-font-smoothing:antialiased}
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .nav{position:sticky;top:0;z-index:10;background:rgba(0,0,0,.72);
+    backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(255,255,255,.06)}
+  .nav-in{max-width:900px;margin:0 auto;padding:0 22px;height:48px;
+    display:flex;align-items:center;justify-content:space-between}
+  .nav b{font-size:15px}
+  .nav a{font-size:12px;color:rgba(255,255,255,.8);margin-left:18px}
+  .wrap{max-width:900px;margin:0 auto;padding:56px 22px 80px}
+  h1{font-size:clamp(30px,5vw,48px);letter-spacing:-.03em;margin:0 0 10px}
+  .lead{color:var(--txt2);font-size:17px;margin:0 0 34px}
+  h2{font-size:20px;margin:40px 0 10px;letter-spacing:-.01em}
+  p{color:var(--txt2);font-size:15px}
+  code{background:rgba(255,255,255,.08);border:1px solid var(--line);
+    padding:1px 6px;border-radius:6px;font-size:13px;color:#cfe0ff}
+  pre{background:#111;border:1px solid var(--line);border-radius:12px;
+    padding:16px 18px;overflow:auto;font-size:13px;line-height:1.6;color:#cfe0ff}
+  .file{display:flex;align-items:center;justify-content:space-between;gap:14px;
+    background:#111;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:14px 0}
+  .file .name{font-family:ui-monospace,Consolas,monospace;font-size:13px;color:#cfe0ff;overflow-wrap:anywhere}
+  .file a{font-size:13px;white-space:nowrap}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin-top:12px}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);color:var(--txt2)}
+  th{color:var(--txt3);font-weight:500}
+  .muted{color:var(--txt3);font-size:13px}
+  footer{border-top:1px solid var(--line);padding:24px 22px;text-align:center;color:var(--txt3);font-size:12px}
+  @media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="nav-in">
+    <b>Pure 应用集</b>
+    <span><a href="index.html">首页</a><a href="store.html">全部应用</a></span>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>更新分发</h1>
+  <p class="lead">一个 JSON 清单，软件启动时拉一下就知道有没有新版本。</p>
+
+  <div class="file">
+    <span class="name">https://pureapps.us.ci/update.json</span>
+    <a href="update.json" target="_blank" rel="noopener">打开</a>
+  </div>
+
+  <h2>怎么用</h2>
+  <p>软件启动时请求上面的地址，拿到 JSON，用 <code>apps.你的应用名.latest.version</code> 和当前版本比大小；不一样就下载 <code>latest.url</code>。</p>
+
+  <pre>{
+  "schema": 1,
+  "updated": "2026-12-20",
+  "apps": {
+    "PureMinecraft": {
+      "latest": {
+        "version": "2.9.10",
+        "date": "2026-12-19",
+        "size": "34.9 MB",
+        "url": "https://github.com/Qzy1237/pureapps/releases/download/pm-2.9.10/PureMinecraft-.-v2.9.10.zip",
+        "notes": "Java 兼容性改造……"
+      },
+      "versions": [
+        { "version": "2.9.10", "notes": "……", "url": "……" },
+        { "version": "2.9.7", "notes": "……", "url": "……" }
+      ]
+    }
+  }
+}</pre>
+
+  <h2>字段说明</h2>
+  <table>
+    <tr><th>字段</th><th>含义</th></tr>
+    <tr><td><code>apps.&lt;名字&gt;.latest.version</code></td><td>最新版本号，不带 v 前缀，方便比较</td></tr>
+    <tr><td><code>latest.url</code></td><td>最新版安装包地址，可直接下</td></tr>
+    <tr><td><code>latest.notes</code></td><td>这版更新了什么</td></tr>
+    <tr><td><code>versions[]</code></td><td>历史版本清单，旧版也能下</td></tr>
+  </table>
+
+  <h2>说明</h2>
+  <p>文件是静态的，由 GitHub Pages 提供，没有接口配额限制。应用每次启动只请求一次即可，别频繁轮询。</p>
+  <p class="muted">更新清单由官网的 store.html 数据生成，新增版本后重新生成 update.json 即可。</p>
+</main>
+
+<footer>© 2026 Pure 应用集</footer>
+</body>
+</html>
