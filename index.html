@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pure 应用集</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta name="description" content="Pure 应用集 —— 一批自制工具，纯本地运行。">
 <style>
   :root{
@@ -35,6 +36,23 @@
   @media (prefers-reduced-motion: reduce){
     *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
   }
+
+  /* 页面进场（emil 规范：transform/opacity，强 ease-out，<300ms，错开 30-80ms） */
+  @keyframes riseIn{
+    from{opacity:0;transform:translateY(18px)}
+    to{opacity:1;transform:translateY(0)}
+  }
+  .hero .eyebrow{animation:riseIn .6s var(--ease) both}
+  .hero h1{animation:riseIn .6s var(--ease) .07s both}
+  .hero .sub{animation:riseIn .6s var(--ease) .14s both}
+  .hero .hero-cta{animation:riseIn .6s var(--ease) .21s both}
+
+  /* 滚动进场：元素进入视口才淡入上滑 */
+  .reveal{opacity:0;transform:translateY(22px)}
+  .reveal.in{opacity:1;transform:translateY(0);
+    transition:opacity .55s var(--ease),transform .55s var(--ease)}
+  .reveal.in:nth-child(2){transition-delay:.06s}
+  .reveal.in:nth-child(3){transition-delay:.12s}
 
   /* 顶栏：像 Apple 一样矮、半透明 */
   .nav{
@@ -205,13 +223,13 @@
   </section>
 
   <section class="feature">
-    <div class="feature-head">
+    <div class="feature-head reveal">
       <h2>为你打造的每一件工具</h2>
       <p>从启动器到性能悬浮窗，每一件都打磨过。</p>
     </div>
 
     <div class="showcase">
-      <div class="big">
+      <div class="big reveal">
         <div class="tagline">游戏启动器</div>
         <h3>PureMinecraft</h3>
         <p>极简全功能 Minecraft 启动器：多版本、皮肤、Java 管理、模组。</p>
@@ -226,13 +244,13 @@
     </div>
 
     <div class="duo" style="margin-top:18px">
-      <div class="mini">
+      <div class="mini reveal">
         <div class="tagline">浏览器</div>
         <h3>PureBrowser</h3>
         <p>极简 AI 翻译浏览器：没有广告，没有插件，外文段落原位翻中文。</p>
         <div class="actions"><a href="store.html">了解更多</a></div>
       </div>
-      <div class="mini">
+      <div class="mini reveal">
         <div class="tagline">网盘 · 下载</div>
         <h3>PureShelf</h3>
         <p>全盘文件搜索与管理，带标签页分类，列出自己做的 Pure 应用。</p>
@@ -242,7 +260,7 @@
   </section>
 
   <section class="all-apps">
-    <div class="all-apps-card">
+    <div class="all-apps-card reveal">
       <h2>全部 28 个应用</h2>
       <p>分类筛选、搜索、查看详情与截图，一切都在商店页。</p>
       <div class="hero-cta">
@@ -261,5 +279,24 @@
   </div>
 </footer>
 
+<script>
+/* 滚动进场：进入视口淡入上滑，只做一次 */
+(function(){
+  var els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) {
+    els.forEach(function(e){ e.classList.add('in'); });
+    return;
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (en.isIntersecting) {
+        en.target.classList.add('in');
+        io.unobserve(en.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+  els.forEach(function(e){ io.observe(e); });
+})();
+</script>
 </body>
 </html>
