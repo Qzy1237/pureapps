@@ -239,6 +239,18 @@
   .detail-actions{padding:0 30px 6px}
   .detail-actions .btn-primary{padding:12px 26px;border-radius:12px}
 
+  /* 平台切换（Windows / 安卓 / iOS） */
+  .platforms{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+  .platforms button{
+    font:inherit;font-size:13px;color:var(--txt-2);cursor:pointer;
+    background:transparent;border:1px solid var(--line);border-radius:999px;
+    padding:7px 16px;transition:.16s var(--ease);
+  }
+  .platforms button:hover{color:var(--txt);border-color:var(--line-hi)}
+  .platforms button.on{background:var(--blue-soft);border-color:rgba(110,155,255,.5);color:var(--blue-hi)}
+  .platforms button:active{transform:scale(.97)}
+  .platform-ver{font-size:12px;color:var(--txt-3);margin-top:8px}
+
   .detail-desc{padding:22px 30px 6px;font-size:14px;color:var(--txt-2);line-height:1.75;
     border-top:1px solid var(--line);margin-top:20px}
 
@@ -414,6 +426,11 @@ const APPS = [
    icon:"./assets/icons/PureMinecraft.ico", size:"34.9 MB", date:"2026-12-19",
    shots:["./assets/shots/PureMinecraft/01-主页.png","./assets/shots/PureMinecraft/02-游戏列表.png","./assets/shots/PureMinecraft/03-社区动态.png","./assets/shots/PureMinecraft/04-下载中心.png","./assets/shots/PureMinecraft/00-深色主题预览.png","./assets/shots/PureMinecraft/00-浅色主题预览.png"],
    vlinks:{ "v2.9.10":"https://github.com/Qzy1237/pureapps/releases/download/pm-2.9.10/PureMinecraft-.-v2.9.10.zip", "v2.9.7":"./PureMinecraft-通用-v2.9.7.zip" },
+   platforms:[
+     { name:"Windows", ver:"v2.9.10", size:"34.9 MB", href:"https://github.com/Qzy1237/pureapps/releases/download/pm-2.9.10/PureMinecraft-.-v2.9.10.zip" },
+     { name:"安卓", ver:"v0.6.1", size:"11.2 MB", href:"./PureMinecraft-Android-0.6.1-universal.apk" },
+     { name:"iOS", ver:"v1.1.0", size:"源码", href:"https://github.com/Qzy1237/pureapps" }
+   ],
    notes:{ "v2.9.10":"Java 兼容性改造：启动时自动选与 MC 版本匹配的 Java。", "v2.9.7":"多版本、皮肤、Java 管理、模组。" }},
   {name:"PureRemote", tag:"工具", desc:"局域网远控。", ver:"v1.0.0", href:"./PureRemote-通用-v1.0.0.zip",
    icon:"./assets/icons/PureRemote.ico", size:"296 KB", date:"2026-11-26", shots:[],
@@ -580,7 +597,15 @@ function openDetail(a){
       </div>
     </div>
     <div class="detail-actions">
-      <a class="btn btn-primary" href="${a.href}" download>下载 ${esc(a.ver)}</a>
+      ${a.platforms && a.platforms.length ? `
+        <div class="platforms" id="platforms">
+          ${a.platforms.map((p,i) => `<button type="button" data-i="${i}"${i===0?' class="on"':''}>${esc(p.name)}</button>`).join('')}
+        </div>
+        <a class="btn btn-primary" id="platformDl" href="${a.platforms[0].href}" download>下载 ${esc(a.platforms[0].ver)}</a>
+        <div class="platform-ver" id="platformVer">${esc(a.platforms[0].name)} · ${esc(a.platforms[0].size)}</div>
+      ` : `
+        <a class="btn btn-primary" href="${a.href}" download>下载 ${esc(a.ver)}</a>
+      `}
     </div>
     <div class="detail-desc">${esc(a.desc)}</div>
     <div class="detail-section">
@@ -609,6 +634,22 @@ function openDetail(a){
   detail.classList.add('open');
   document.body.classList.add('detail-open');
   document.getElementById('detailClose').addEventListener('click', closeDetail);
+  // 平台切换
+  const platWrap = document.getElementById('platforms');
+  if (platWrap && a.platforms) {
+    platWrap.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-i]');
+      if (!btn) return;
+      const i = +btn.dataset.i;
+      platWrap.querySelectorAll('button').forEach(b => b.classList.toggle('on', +b.dataset.i === i));
+      const dl = document.getElementById('platformDl');
+      const pv = document.getElementById('platformVer');
+      const p = a.platforms[i];
+      dl.href = p.href;
+      dl.textContent = '下载 ' + p.ver;
+      pv.textContent = p.name + ' · ' + p.size;
+    });
+  }
   detail.querySelector('.detail-close').focus();
 }
 
