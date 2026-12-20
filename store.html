@@ -413,6 +413,7 @@ const APPS = [
   {name:"PureMinecraft", tag:"游戏启动器", desc:"极简全功能 Minecraft 启动器：多版本、皮肤、Java 管理、模组。", ver:"v2.9.10", href:"https://github.com/Qzy1237/pureapps/releases/download/pm-2.9.10/PureMinecraft-.-v2.9.10.zip",
    icon:"./assets/icons/PureMinecraft.ico", size:"34.9 MB", date:"2026-12-19",
    shots:["./assets/shots/PureMinecraft/01-主页.png","./assets/shots/PureMinecraft/02-游戏列表.png","./assets/shots/PureMinecraft/03-社区动态.png","./assets/shots/PureMinecraft/04-下载中心.png","./assets/shots/PureMinecraft/00-深色主题预览.png","./assets/shots/PureMinecraft/00-浅色主题预览.png"],
+   vlinks:{ "v2.9.10":"https://github.com/Qzy1237/pureapps/releases/download/pm-2.9.10/PureMinecraft-.-v2.9.10.zip", "v2.9.7":"./PureMinecraft-通用-v2.9.7.zip" },
    notes:{ "v2.9.10":"Java 兼容性改造：启动时自动选与 MC 版本匹配的 Java。", "v2.9.7":"多版本、皮肤、Java 管理、模组。" }},
   {name:"PureRemote", tag:"工具", desc:"局域网远控。", ver:"v1.0.0", href:"./PureRemote-通用-v1.0.0.zip",
    icon:"./assets/icons/PureRemote.ico", size:"296 KB", date:"2026-11-26", shots:[],
@@ -550,15 +551,19 @@ function openDetail(a){
     ? `<div class="shots">${a.shots.map(s => `<div class="shot"><img src="${s}" alt="${esc(a.name)} 截图" loading="lazy"></div>`).join('')}</div>`
     : `<div class="shot-empty">暂无截图 · 以后补</div>`;
 
-  const versions = Object.entries(a.notes || {}).map(([v, n]) => `
+  const versions = Object.entries(a.notes || {}).map(([v, n]) => {
+    // 每个版本都用各自的链接：当前版本用 a.href，旧版本用 vlinks 里的
+    const vhref = (v === a.ver) ? a.href : (a.vlinks && a.vlinks[v] ? a.vlinks[v] : '');
+    return `
     <div class="ver-row">
       <div class="v">${esc(v)}</div>
       <div class="vbody">
         <div class="vdate">${v === a.ver ? esc(a.date) : ''}</div>
         <div class="vnotes">${esc(n)}</div>
       </div>
-      ${v === a.ver ? `<a class="vdl" href="${a.href}" download>下载</a>` : ''}
-    </div>`).join('');
+      ${vhref ? `<a class="vdl" href="${vhref}" download>下载</a>` : ''}
+    </div>`;
+  }).join('');
 
   detailSheet.innerHTML = `
     <button class="detail-close" id="detailClose" aria-label="关闭">✕</button>
