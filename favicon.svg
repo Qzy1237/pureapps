@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- 方形 App 图标：白底圆角方块 + 几何 P -->
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#ffffff" stroke="#e6e6e6" stroke-width="1"/>
+  <!-- 几何 P：完整竖笔到底 + 顶部平直 + 右侧半圆 + 内部斜切口 -->
+  <path d="M21 13 H36 A13.5 13.5 0 0 1 36 40 H21 Z
+           M27 20 V30 L37 20 Z"
+        fill="#1D4FD8" fill-rule="evenodd"/>
+  <rect x="21" y="40" width="8.5" height="11" fill="#1D4FD8"/>
+</svg>
