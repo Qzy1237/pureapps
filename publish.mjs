@@ -2,7 +2,7 @@
 // 用法：
 //   node 发布.mjs <包路径> ["更新说明"]
 // 例：
-//   node 发布.mjs "E:\项目文件夹\发布包\PureShot-通用-v1.1.0.zip" "修了几个问题"
+//   node 发布.mjs "D:\项目文件夹\发布包\PureShot-通用-v1.1.0.zip" "修了几个问题"
 //
 // 需要环境变量 GH_TOKEN（GitHub classic token，带 repo 权限）
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
@@ -96,7 +96,8 @@ await gh('PUT', `/repos/${OWNER}/${REPO}/contents/update.json`, {
 console.log('update.json 已更新');
 
 // ---------- 3. 更新 store.html（版本号 + 链接 + 日期 + 说明） ----------
-const storePath = 'E:\\项目文件夹\\官网源文件\\store.html';
+// store.html 就在脚本上一级目录（发布脚本/ 的父目录），不写死盘符
+const storePath = join(import.meta.dirname, '..', 'store.html');
 let store = readFileSync(storePath, 'utf8');
 // 找该应用的 APPS 条目块：{name:"X", ... }},
 const re = new RegExp('\\{name:"' + app + '"[\\s\\S]*?\\n\\s*notes:\\{[\\s\\S]*?\\}\\},');
