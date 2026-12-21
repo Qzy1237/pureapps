@@ -64,12 +64,7 @@
     display:flex;align-items:center;justify-content:space-between;
   }
   .brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;letter-spacing:.2px}
-  .brand .dot{
-    width:26px;height:26px;border-radius:9px;
-    background:linear-gradient(135deg,var(--blue),var(--blue-hi));
-    display:grid;place-items:center;color:#fff;font-size:13px;font-weight:700;
-    box-shadow:0 0 20px rgba(110,155,255,.35);
-  }
+  .brand .logo-mark{width:26px;height:26px;flex:none;display:block}
   .brand small{color:var(--txt-3);font-weight:400;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
   .topnav{display:flex;align-items:center;gap:6px}
   .topnav a{font-size:13px;color:var(--txt-2);padding:7px 12px;border-radius:9px;transition:.16s var(--ease)}
@@ -319,7 +314,7 @@
 <header class="topbar">
   <div class="topbar-in">
     <a class="brand" href="index.html">
-      <span class="dot">P</span>
+      <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="14" fill="#fff"/><path d="M21 13 H36 A13.5 13.5 0 0 1 36 40 H21 Z M27 20 V30 L37 20 Z" fill="#1D4FD8" fill-rule="evenodd"/><rect x="21" y="40" width="8.5" height="11" fill="#1D4FD8"/></svg>
       <span>Pure 应用集<br><small>极简工具</small></span>
     </a>
     <nav class="topnav">
