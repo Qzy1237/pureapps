@@ -345,6 +345,22 @@
         }
       ]
     },
+    "PureMonitor": {
+      "latest": {
+        "version": "1.0.0",
+        "date": "2026-12-26",
+        "size": "1.3 MB",
+        "url": "https://pureapps.us.ci/PureMonitor-通用-v1.0.0.zip",
+        "notes": "首个版本：进程 / 性能 / 应用历史 / 启动项 / 服务 / 快照对比。"
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "notes": "首个版本：进程 / 性能 / 应用历史 / 启动项 / 服务 / 快照对比。",
+          "url": "https://pureapps.us.ci/PureMonitor-通用-v1.0.0.zip"
+        }
+      ]
+    },
     "PureStat": {
       "latest": {
         "version": "1.0.0",
