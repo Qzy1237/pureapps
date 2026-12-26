@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-20",
+  "updated": "2026-12-26",
   "site": "https://pureapps.us.ci/",
   "notes": "Pure 应用集自动更新清单。软件可请求此文件比对版本后下载最新版本。",
   "apps": {
@@ -470,6 +470,22 @@
           "version": "1.0.0",
           "notes": "首个版本。",
           "url": "https://pureapps.us.ci/PureWindowsSettings-通用-v1.0.0.zip"
+        }
+      ]
+    },
+    "PureStore": {
+      "latest": {
+        "version": "1.0.0",
+        "date": "2026-12-26",
+        "size": "4.0 MB",
+        "notes": "首个版本：Pure 应用商店。浏览、下载、安装、更新 Pure 系列应用。",
+        "url": "https://pureapps.us.ci/PureStore-通用-v1.0.0.zip"
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "notes": "首个版本：Pure 应用商店。浏览、下载、安装、更新 Pure 系列应用。",
+          "url": "https://pureapps.us.ci/PureStore-通用-v1.0.0.zip"
         }
       ]
     }
