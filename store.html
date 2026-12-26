@@ -196,22 +196,22 @@
     backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
     display:flex;justify-content:center;
     padding:32px 16px;overflow-y:auto;
-    opacity:0;transition:opacity .22s var(--ease);
+    opacity:0;transition:opacity .45s var(--ease);
   }
   .detail.open .detail-overlay{opacity:1}
-  .detail.closing .detail-overlay{opacity:0;transition:opacity .16s var(--ease)}
+  .detail.closing .detail-overlay{opacity:0;transition:opacity .25s var(--ease)}
   .detail-sheet{
     position:relative;width:100%;max-width:880px;height:fit-content;
     background:#0d1322;border:1px solid var(--line);border-radius:22px;
     overflow:hidden;box-shadow:0 40px 120px rgba(0,0,0,.6);
-    /* 用 transition（可打断）：从 scale(.95)+透明进场，不是 scale(0) */
-    opacity:0;transform:translateY(14px) scale(.96);
-    transition:opacity .28s var(--ease),transform .28s var(--ease);
+    /* 用 transition（可打断）：从 scale(.9)+透明+下移进场，不是 scale(0) */
+    opacity:0;transform:translateY(28px) scale(.9);
+    transition:opacity .8s var(--ease),transform .8s var(--ease);
   }
   .detail.open .detail-sheet{opacity:1;transform:none}
   .detail.closing .detail-sheet{
-    opacity:0;transform:translateY(10px) scale(.97);
-    transition:opacity .18s var(--ease),transform .18s var(--ease);
+    opacity:0;transform:translateY(18px) scale(.94);
+    transition:opacity .28s var(--ease),transform .28s var(--ease);
   }
   .detail-close{
     position:sticky;top:0;z-index:5;float:right;margin:14px 14px 0 0;
@@ -330,7 +330,7 @@
 
 <main id="top">
   <section class="wrap hero">
-    <div class="badge"><i></i>28 个自制应用 · 全部可下载</div>
+    <div class="badge"><i></i>29 个自制应用 · 全部可下载</div>
     <h1>Pure <em>应用集</em></h1>
     <p>一批自制工具 · 纯本地运行</p>
     <div class="hero-cta">
@@ -446,6 +446,9 @@ const APPS = [
   {name:"PureSpeed", tag:"工具", desc:"速度工具。", ver:"v1.0.0", href:"./PureSpeed-通用-v1.0.0.zip",
    icon:"./assets/icons/PureSpeed.ico", size:"549 KB", date:"2026-11-25", shots:["./assets/shots/PureSpeed/ui_main.png"],
    notes:{ "v1.0.0":"首个版本。" }},
+  {name:"PureMonitor", tag:"性能", desc:"系统监控：进程、性能、启动项、服务一眼看清。", ver:"v1.0.0", href:"./PureMonitor-通用-v1.0.0.zip",
+   icon:"./assets/icons/PureMonitor.ico", size:"1.3 MB", date:"2026-12-26", shots:[],
+   notes:{ "v1.0.0":"首个版本：进程 / 性能 / 应用历史 / 启动项 / 服务 / 快照对比。" }},
   {name:"PureStat", tag:"性能", desc:"极简硬件性能悬浮窗。", ver:"v1.0.0", href:"./PureStat-通用-v1.0.0.zip",
    icon:"./assets/icons/PureStat.ico", size:"166 KB", date:"2026-11-25", shots:[],
    notes:{ "v1.0.0":"首个版本：硬件性能悬浮窗。" }},
@@ -626,8 +629,12 @@ function openDetail(a){
   `;
 
   detail.classList.remove('closing');
-  detail.classList.add('open');
-  document.body.classList.add('detail-open');
+  // 先让 display 生效，下一帧再加 .open，transition 才能从初始态跑起来
+  detail.style.display = 'block';
+  requestAnimationFrame(() => {
+    detail.classList.add('open');
+    document.body.classList.add('detail-open');
+  });
   document.getElementById('detailClose').addEventListener('click', closeDetail);
   // 平台切换
   const platWrap = document.getElementById('platforms');
@@ -655,9 +662,10 @@ function closeDetail(){
   clearTimeout(closeTimer);
   closeTimer = setTimeout(() => {
     detail.classList.remove('open', 'closing');
+    detail.style.display = '';          // 清掉 inline display，回到 CSS 的 none
     document.body.classList.remove('detail-open');
     if (lastFocused && lastFocused.focus) lastFocused.focus();
-  }, 170);
+  }, 300);
 }
 
 detailOverlay.addEventListener('click', e => { if (e.target === detailOverlay) closeDetail(); });
