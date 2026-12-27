@@ -133,6 +133,19 @@
     max-width:640px;margin:0 auto 34px;letter-spacing:-.01em;
   }
   .hero-cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+  /* ===== 更新公告 ===== */
+  .notice{max-width:900px;margin:0 auto 8px;padding:0 22px}
+  .notice-in{display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);
+    border-radius:16px;padding:16px 20px;text-align:left}
+  .notice .badge{flex:0 0 auto;font-size:11px;font-weight:600;letter-spacing:.03em;
+    padding:4px 10px;border-radius:999px;background:var(--accent,#0a84ff);color:#fff}
+  .notice .txt{flex:1;min-width:200px;font-size:14.5px;color:var(--label);line-height:1.5}
+  .notice .txt b{font-weight:600}
+  .notice .go{flex:0 0 auto;font-size:13px;color:var(--accent-text,#3f9eff);
+    text-decoration:none;white-space:nowrap}
+  .notice .go:hover{text-decoration:underline}
   .btn{
     display:inline-flex;align-items:center;justify-content:center;gap:8px;
     border-radius:980px;padding:13px 26px;font-size:1rem;font-weight:500;
@@ -249,6 +262,14 @@
     <div class="hero-cta">
       <a class="btn btn-primary" href="store.html">浏览全部应用</a>
       <a class="btn btn-ghost" href="store.html">立即下载</a>
+    </div>
+  </section>
+
+  <section class="notice">
+    <div class="notice-in">
+      <span class="badge">更新</span>
+      <span class="txt"><b>Pure Pocket 上线</b> —— 移动端子品牌来了，纯本地运行；Pure 家族也迎来了新的母品牌 <b>Scary Sky</b>。</span>
+      <a class="go" href="#apps">看看 →</a>
     </div>
   </section>
 
