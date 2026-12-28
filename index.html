@@ -235,7 +235,25 @@
     .mini{padding:30px 22px 28px}
     .all-apps-card{padding:40px 22px}
   }
-</style>
+
+  /* ===== 长版新增：数字 / 理念 / FAQ ===== */
+  .pstats{max-width:var(--max); margin:0 auto; padding:0 22px 70px; display:grid; grid-template-columns:repeat(4,1fr); gap:16px}
+  .pstat{text-align:center; padding:24px 12px; border-radius:16px; background:var(--cell); border:1px solid var(--separator)}
+  .pstat .n{font-size:38px; font-weight:700; letter-spacing:-.03em; font-variant-numeric:tabular-nums}
+  .pstat .k{font-size:12.5px; color:var(--label-2); margin-top:4px}
+
+  .pvals{max-width:var(--max); margin:0 auto; padding:0 22px 70px}
+  .pvals-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:18px}
+  .pval{background:var(--cell); border:1px solid var(--separator); border-radius:16px; padding:26px 24px}
+  .pval .n{font-size:12px; color:var(--label-3); font-variant-numeric:tabular-nums; margin-bottom:8px}
+  .pval h3{font-size:18px; margin:0 0 6px}
+  .pval p{font-size:14px; color:var(--label-2); line-height:1.7; margin:0}
+
+  .pfaq{max-width:720px; margin:0 auto; padding:0 22px 70px}
+  .pfaq .fi{border-bottom:1px solid var(--separator); padding:16px 2px}
+  .pfaq .fi:last-child{border-bottom:none}
+  .pfaq .fi h3{font-size:15.5px; margin:0 0 5px}
+  .pfaq .fi p{font-size:13.5px; color:var(--label-2); line-height:1.7; margin:0}</style>
 </head>
 <body>
 
@@ -318,6 +336,53 @@
         <a class="btn btn-primary" href="store.html">进入应用商店</a>
       </div>
       <div class="count">纯本地运行 · 无广告 · 无插件</div>
+    </div>
+  </section>
+
+  <!-- 长版新增：数字 -->
+  <section class="pstats">
+    <div class="pstat reveal"><div class="n">29</div><div class="k">个应用</div></div>
+    <div class="pstat reveal d1"><div class="n">0</div><div class="k">广告</div></div>
+    <div class="pstat reveal d2"><div class="n">0</div><div class="k">插件</div></div>
+    <div class="pstat reveal d3"><div class="n">100%</div><div class="k">本地运行</div></div>
+  </section>
+
+  <!-- 长版新增：理念 -->
+  <section class="pvals">
+    <div class="feature-head reveal" style="text-align:center;margin-bottom:36px">
+      <h2>我们相信的事</h2>
+      <p>几句朴素的话，但每一条都算数。</p>
+    </div>
+    <div class="pvals-grid">
+      <div class="pval reveal"><div class="n">01</div><h3>工具该安静</h3>
+        <p>不弹窗、不打扰、不替你决定。做完该做的事，然后退到一边。</p></div>
+      <div class="pval reveal d1"><div class="n">02</div><h3>本地优先</h3>
+        <p>数据留在你自己的机器上。没有云端，没有监视。除了你主动触发的联网下载，其余时间都在本地安静运行。</p></div>
+      <div class="pval reveal d2"><div class="n">03</div><h3>少即是多</h3>
+        <p>功能不多，但每一个都打磨过。没有塞满的选项，没有多余的面板。</p></div>
+    </div>
+  </section>
+
+  <!-- 长版新增：FAQ -->
+  <section class="pfaq">
+    <div class="feature-head reveal" style="text-align:center;margin-bottom:26px">
+      <h2>常见问题</h2>
+    </div>
+    <div class="fi reveal">
+      <h3>这些应用收费吗？</h3>
+      <p>不收费。没有订阅，没有内购，没有广告。</p>
+    </div>
+    <div class="fi reveal d1">
+      <h3>会不会收集我的数据？</h3>
+      <p>不会。应用纯本地运行，不联网也能用。</p>
+    </div>
+    <div class="fi reveal d2">
+      <h3>只做 Windows 吗？</h3>
+      <p>桌面端在这里；手机和平板在 Pure Pocket。</p>
+    </div>
+    <div class="fi reveal d3">
+      <h3>怎么反馈问题？</h3>
+      <p>发邮件到 scarysky@126.com，或在 GitHub 上提 issue。</p>
     </div>
   </section>
 
