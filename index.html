@@ -253,9 +253,53 @@
   .pfaq .fi{border-bottom:1px solid var(--separator); padding:16px 2px}
   .pfaq .fi:last-child{border-bottom:none}
   .pfaq .fi h3{font-size:15.5px; margin:0 0 5px}
-  .pfaq .fi p{font-size:13.5px; color:var(--label-2); line-height:1.7; margin:0}</style>
+  .pfaq .fi p{font-size:13.5px; color:var(--label-2); line-height:1.7; margin:0}
+  /* ===== 圣诞跨年主题（覆盖） ===== */
+  :root, html, body{
+    color-scheme: dark !important;
+    --label:#f3f6ff !important;
+    --label-2:rgba(243,246,255,.72) !important;
+    --label-3:rgba(243,246,255,.45) !important;
+    --separator:rgba(255,255,255,.12) !important;
+    --bg:#0d1220 !important;
+    --bg-grouped:#121a2e !important;
+    --cell:#182238 !important;
+    --accent:#ffd479 !important;
+    --accent-fill:#c03a2b !important;
+    --accent-text:#ffd479 !important;
+    --btn-fg:#ffffff !important;
+    --accent-soft:rgba(255,212,121,.10) !important;
+  }
+  body{background:var(--bg) !important; color:var(--label) !important}
+  .snow{position:fixed; top:0; left:0; right:0; bottom:0; pointer-events:none; z-index:9999; overflow:hidden}
+  .snow i{position:absolute; top:-10px; color:#fff; opacity:.75; animation:fall linear infinite}
+  @keyframes fall{ to{ transform:translateY(110vh) rotate(360deg) } }
+  .lights{position:fixed; top:0; left:0; right:0; height:4px; z-index:9998; pointer-events:none;
+    background:linear-gradient(90deg,#c03a2b 0%,#ffd479 25%,#4aa56b 50%,#ffd479 75%,#c03a2b 100%);
+    background-size:200% 100%; animation:lightShift 6s linear infinite}
+  @keyframes lightShift{ to{ background-position:200% 0 } }
+  .countdown{text-align:center; padding:18px 16px 20px; margin:18px 22px 0;
+    border-radius:18px; background:#16141a; border:1px solid rgba(255,255,255,.08)}
+  .cd-label{display:inline-flex; align-items:center; gap:8px; background:#c03a2b; color:#fff;
+    border-radius:999px; padding:6px 18px; font-size:14px; font-weight:700; margin-bottom:12px}
+  .cd-boxes{display:flex; gap:10px; justify-content:center; flex-wrap:wrap}
+  .cd-box{background:#c03a2b; color:#ffe9c9; border-radius:14px; width:74px; padding:8px 0 6px}
+  .cd-box .n{font-size:28px; font-weight:700; line-height:1}
+  .cd-box .u{font-size:11px; color:rgba(255,255,255,.7); margin-top:2px}</style>
 </head>
 <body>
+<div class="lights"></div>
+<div class="snow" id="snow"></div>
+
+<div class="countdown">
+  <div class="cd-label">⭐ 距 <span id="cdYear">2027</span> 年还有</div>
+  <div class="cd-boxes">
+    <div class="cd-box"><div class="n" id="cdD">0</div><div class="u">天</div></div>
+    <div class="cd-box"><div class="n" id="cdH">0</div><div class="u">时</div></div>
+    <div class="cd-box"><div class="n" id="cdM">0</div><div class="u">分</div></div>
+    <div class="cd-box"><div class="n" id="cdS">0</div><div class="u">秒</div></div>
+  </div>
+</div>
 
 <header class="nav">
   <div class="nav-in">
@@ -413,6 +457,37 @@
   }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
   els.forEach(function(e){ io.observe(e); });
 })();
-</script>
+
+// 圣诞：雪花 + 倒计时
+(function(){
+  var box = document.getElementById('snow');
+  if (box) {
+    var chars = ['❄','❅','❆','✦','·'];
+    for (var i = 0; i < 36; i++) {
+      var s = document.createElement('i');
+      s.textContent = chars[Math.floor(Math.random() * chars.length)];
+      s.style.left = Math.random() * 100 + '%';
+      s.style.fontSize = (8 + Math.random() * 14) + 'px';
+      s.style.animationDuration = (6 + Math.random() * 10) + 's';
+      s.style.animationDelay = (-Math.random() * 12) + 's';
+      box.appendChild(s);
+    }
+  }
+  var target = new Date(new Date().getFullYear() + 1, 0, 1, 0, 0, 0);
+  var y = document.getElementById('cdYear');
+  if (y) {
+    y.textContent = target.getFullYear();
+    function pad(n){ return n < 10 ? '0' + n : '' + n; }
+    function tick(){
+      var diff = Math.max(0, Math.floor((target - new Date()) / 1000));
+      document.getElementById('cdD').textContent = Math.floor(diff / 86400);
+      document.getElementById('cdH').textContent = pad(Math.floor((diff % 86400) / 3600));
+      document.getElementById('cdM').textContent = pad(Math.floor((diff % 3600) / 60));
+      document.getElementById('cdS').textContent = pad(diff % 60);
+      if (diff > 0) setTimeout(tick, 1000);
+    }
+    tick();
+  }
+})();</script>
 </body>
 </html>
